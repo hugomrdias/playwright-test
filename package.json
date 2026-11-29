@@ -118,9 +118,9 @@
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.9",
     "@hugomrdias/configs": "^2.0.0",
-    "cf": "1.0.0-rc.2",
+    "cf": "1.0.0-rc.6",
     "debug": "^4.4.3",
     "delay": "^7.0.0",
     "execa": "^10.2.1",
