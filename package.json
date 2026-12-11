@@ -104,7 +104,7 @@
     "exit-hook": "^5.1.0",
     "lilconfig": "^3.1.5",
     "path-browserify": "^1.0.1",
-    "playwright-core": "1.65.1",
+    "playwright-core": "1.65.2",
     "sade": "^1.8.1",
     "std-env": "^4.3.0",
     "tinyglobby": "^0.2.17"
