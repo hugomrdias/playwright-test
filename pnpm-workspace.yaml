@@ -3,8 +3,6 @@ allowBuilds:
   esbuild: true
   simple-git-hooks: true
   workerd: true
-minimumReleaseAgeExclude:
-  - cf@1.0.0-rc.1
 onlyBuiltDependencies:
   - "@biomejs/biome"
   - esbuild

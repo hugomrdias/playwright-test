@@ -126,18 +126,13 @@ interface CloudflareConfig {
     path: string,
     options: { isPreview: boolean; mode: string }
   ): Promise<{
-    result:
-      | { success: false; error: Error }
-      | {
-          success: true
-          data: {
-            worker?: WorkerConfig & {
-              entrypoint?: string
-              assets?: unknown
-              env?: unknown
-            }
-          }
-        }
+    config: {
+      worker?: WorkerConfig & {
+        entrypoint?: string
+        assets?: unknown
+        env?: unknown
+      }
+    }
   }>
 }
 
@@ -774,23 +769,26 @@ export default (imports = {}) => WebAssembly.instantiate(wasm, imports)`,
   ): Promise<{ worker: MiniflareWorker; main?: string }> {
     // Config functions get it as `ctx.mode`, like `cf dev --mode`
     const mode = this.options.workerd?.environment ?? 'test'
-    const { result } = await cloudflareConfig.loadAndParseConfig(configPath, {
-      isPreview: false,
-      mode,
-    })
-    if (!result.success) {
-      throw new UsageError(
-        `Invalid ${path.basename(configPath)}: ${result.error.message}`
-      )
+    let parsed: Awaited<ReturnType<CloudflareConfig['loadAndParseConfig']>>
+    try {
+      parsed = await cloudflareConfig.loadAndParseConfig(configPath, {
+        isPreview: false,
+        mode,
+      })
+    } catch (err) {
+      if (err instanceof Error && err.name === 'ConfigValidationError') {
+        throw new UsageError(err.message)
+      }
+      throw err
     }
-    if (!result.data.worker) {
+    if (!parsed.config.worker) {
       throw new UsageError(
         `${path.basename(configPath)} has no worker, define one with the worker property.`
       )
     }
 
     // The entry point gets bundled with the tests, static assets don't work yet
-    const { entrypoint, assets: _assets, env, ...config } = result.data.worker
+    const { entrypoint, assets: _assets, env, ...config } = parsed.config.worker
 
     const localEnv: Record<string, string> = {}
     for (const [key, value] of Object.entries(this.initialEnv)) {

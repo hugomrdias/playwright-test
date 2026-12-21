@@ -18,9 +18,7 @@ export type ContextBinding =
  * that calls them
  */
 export type PageBinding =
-  | 'pwPageClick'
-  | 'pwPageKeyboardPress'
-  | 'pwPageKeyboardType'
+  'pwPageClick' | 'pwPageKeyboardPress' | 'pwPageKeyboardType'
 
 export type Binding = ContextBinding | PageBinding
 
