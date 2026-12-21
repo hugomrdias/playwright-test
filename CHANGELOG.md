@@ -1,5 +1,18 @@
 # Changelog
 
+## [16.0.1](https://github.com/hugomrdias/playwright-test/compare/v16.0.0...v16.0.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* bump actions/checkout from 6 to 7 ([#843](https://github.com/hugomrdias/playwright-test/issues/843)) ([fade07d](https://github.com/hugomrdias/playwright-test/commit/fade07d058ed1dbdbc46e8daa2cccc96711ebed2))
+* bump chokidar from 6.0.0 to 6.0.1 ([#849](https://github.com/hugomrdias/playwright-test/issues/849)) ([d49f6c2](https://github.com/hugomrdias/playwright-test/commit/d49f6c2e5ef3dfdebb0fc307bd57b32c560fddb9))
+* bump glob from 14.0.3 to 14.0.9 ([#844](https://github.com/hugomrdias/playwright-test/issues/844)) ([9670d76](https://github.com/hugomrdias/playwright-test/commit/9670d7673c1de87631eaa52d0b75d34310c22a13))
+* bump minimatch from 11.0.4 to 11.0.12 ([#845](https://github.com/hugomrdias/playwright-test/issues/845)) ([145e960](https://github.com/hugomrdias/playwright-test/commit/145e960c99c78e2e6f4edd564381958407f50af8))
+* bump playwright-core from 1.65.1 to 1.65.2 ([#846](https://github.com/hugomrdias/playwright-test/issues/846)) ([d1dfcc6](https://github.com/hugomrdias/playwright-test/commit/d1dfcc6c3f425d208d94d6672ea366545c96c0ec))
+* bump the dev-dependencies group across 1 directory with 4 updates ([#847](https://github.com/hugomrdias/playwright-test/issues/847)) ([a0bfff7](https://github.com/hugomrdias/playwright-test/commit/a0bfff7900b029eddb6b1dc20d4cae5df1ca14ba))
+* **deps:** update dependencies and support cf 1.x ([#853](https://github.com/hugomrdias/playwright-test/issues/853)) ([6884ea2](https://github.com/hugomrdias/playwright-test/commit/6884ea2db63fe821af5d6cae24919bbc71b121ef))
+
 ## [16.0.0](https://github.com/hugomrdias/playwright-test/compare/v15.0.1...v16.0.0) (2026-11-24)
 
 
