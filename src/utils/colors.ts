@@ -6,13 +6,7 @@
 import { styleText } from 'node:util'
 
 export type ColorName =
-  | 'bold'
-  | 'dim'
-  | 'red'
-  | 'green'
-  | 'yellow'
-  | 'blue'
-  | 'gray'
+  'bold' | 'dim' | 'red' | 'green' | 'yellow' | 'blue' | 'gray'
 
 export interface Colors {
   enabled: boolean
